@@ -4,7 +4,7 @@ import android.content.Context
 import android.content.res.Configuration
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import com.satya.repeatalarm.settings.AppSettings
 
 abstract class BaseActivity : AppCompatActivity() {
@@ -16,9 +16,11 @@ abstract class BaseActivity : AppCompatActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        // Opt out of edge-to-edge (targetSdk 35 forces it on Android 15+).
-        // Without this the status bar overlaps the toolbar and its icons vanish.
-        WindowCompat.setDecorFitsSystemWindows(window, true)
         super.onCreate(savedInstanceState)
+        // Set status bar icon color: dark icons in light mode, light icons in dark mode.
+        val isNight = (resources.configuration.uiMode and
+                android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
+                android.content.res.Configuration.UI_MODE_NIGHT_YES
+        WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars = !isNight
     }
 }

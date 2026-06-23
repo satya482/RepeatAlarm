@@ -8,21 +8,26 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.view.Menu
+import android.view.MenuItem
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import com.satya.repeatalarm.R
 import com.satya.repeatalarm.databinding.ActivityMainBinding
+import com.satya.repeatalarm.settings.SettingsActivity
+import com.satya.repeatalarm.ui.base.BaseActivity
 import com.satya.repeatalarm.ui.create.CreateEditAlarmActivity
+import com.satya.repeatalarm.ui.stats.AlarmStatsActivity
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : BaseActivity() {
 
     private lateinit var binding: ActivityMainBinding
     private val vm: MainViewModel by viewModels()
 
     private val notifPermLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
-    ) { /* permission result handled; alarm still works via full-screen intent */ }
+    ) {}
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -45,8 +50,8 @@ class MainActivity : AppCompatActivity() {
             onDelete = vm::delete,
             onStats = { alarm ->
                 startActivity(
-                    Intent(this, com.satya.repeatalarm.ui.stats.AlarmStatsActivity::class.java)
-                        .putExtra(com.satya.repeatalarm.ui.stats.AlarmStatsActivity.EXTRA_ALARM_ID, alarm.id)
+                    Intent(this, AlarmStatsActivity::class.java)
+                        .putExtra(AlarmStatsActivity.EXTRA_ALARM_ID, alarm.id)
                 )
             }
         )
@@ -54,12 +59,26 @@ class MainActivity : AppCompatActivity() {
 
         vm.alarms.observe(this) { list ->
             adapter.submitList(list)
-            binding.tvEmpty.visibility = if (list.isEmpty()) android.view.View.VISIBLE else android.view.View.GONE
+            binding.tvEmpty.visibility =
+                if (list.isEmpty()) android.view.View.VISIBLE else android.view.View.GONE
         }
 
         binding.fab.setOnClickListener {
             startActivity(Intent(this, CreateEditAlarmActivity::class.java))
         }
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.menu_main, menu)
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (item.itemId == R.id.action_settings) {
+            startActivity(Intent(this, SettingsActivity::class.java))
+            return true
+        }
+        return super.onOptionsItemSelected(item)
     }
 
     private fun requestNotificationPermission() {

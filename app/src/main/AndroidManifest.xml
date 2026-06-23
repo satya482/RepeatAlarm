@@ -41,6 +41,11 @@
             android:parentActivityName=".ui.main.MainActivity" />
 
         <activity
+            android:name=".settings.SettingsActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.main.MainActivity" />
+
+        <activity
             android:name=".ui.ring.AlarmRingActivity"
             android:exported="false"
             android:showOnLockScreen="true"

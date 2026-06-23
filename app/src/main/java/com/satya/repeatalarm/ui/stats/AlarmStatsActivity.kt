@@ -2,13 +2,13 @@ package com.satya.repeatalarm.ui.stats
 
 import android.os.Bundle
 import androidx.activity.viewModels
-import androidx.appcompat.app.AppCompatActivity
+import com.satya.repeatalarm.ui.base.BaseActivity
 import androidx.lifecycle.asLiveData
 import androidx.lifecycle.lifecycleScope
 import com.satya.repeatalarm.databinding.ActivityAlarmStatsBinding
 import kotlinx.coroutines.launch
 
-class AlarmStatsActivity : AppCompatActivity() {
+class AlarmStatsActivity : BaseActivity() {
 
     private lateinit var binding: ActivityAlarmStatsBinding
     private val vm: AlarmStatsViewModel by viewModels()

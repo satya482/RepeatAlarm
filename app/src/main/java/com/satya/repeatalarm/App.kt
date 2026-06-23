@@ -3,10 +3,12 @@ package com.satya.repeatalarm
 import android.app.Application
 import android.app.NotificationChannel
 import android.app.NotificationManager
+import com.satya.repeatalarm.settings.AppSettings
 
 class App : Application() {
     override fun onCreate() {
         super.onCreate()
+        AppSettings.applyTheme(AppSettings.getTheme(this))
         createNotificationChannels()
     }
 
@@ -15,7 +17,9 @@ class App : Application() {
             CHANNEL_ALARM, "Alarm", NotificationManager.IMPORTANCE_HIGH
         ).apply {
             description = "Repeat alarm notifications"
-            enableVibration(true)
+            // Sound and vibration handled by AlarmRingActivity, not this channel
+            setSound(null, null)
+            enableVibration(false)
         }
         val serviceChannel = NotificationChannel(
             CHANNEL_SERVICE, "Alarm Service", NotificationManager.IMPORTANCE_LOW

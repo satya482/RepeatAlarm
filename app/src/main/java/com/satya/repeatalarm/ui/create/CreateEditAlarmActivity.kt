@@ -10,7 +10,7 @@ import android.view.View
 import android.widget.ArrayAdapter
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
-import androidx.appcompat.app.AppCompatActivity
+import com.satya.repeatalarm.ui.base.BaseActivity
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.chip.Chip
 import com.satya.repeatalarm.data.db.AlarmEntity
@@ -19,7 +19,7 @@ import com.satya.repeatalarm.databinding.ActivityCreateEditAlarmBinding
 import com.satya.repeatalarm.scheduler.WindowScheduler
 import kotlinx.coroutines.launch
 
-class CreateEditAlarmActivity : AppCompatActivity() {
+class CreateEditAlarmActivity : BaseActivity() {
 
     private lateinit var binding: ActivityCreateEditAlarmBinding
     private val vm: CreateEditAlarmViewModel by viewModels()
